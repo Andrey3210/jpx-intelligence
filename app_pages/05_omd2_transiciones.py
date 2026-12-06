@@ -1,10 +1,8 @@
-import pandas as pd
 import streamlit as st
 
-from src.jpx_app.config import RANKING, RESULTS, ROOT
-from src.jpx_app.data_access.artifacts import digest, metadata, spread_path, table
-from src.jpx_app.validation.ranking import ranking
-from src.jpx_app.components.tables import browse_results, filters, show_table
+from src.jpx_app.components.tables import show_table
+from src.jpx_app.config import RESULTS
+from src.jpx_app.data_access.artifacts import table
 
 st.write("Frecuencias y proporciones del grupo de origen al grupo de destino.")
 path = RESULTS / "transiciones.csv"
@@ -12,8 +10,12 @@ frame = table(path, "desde", "hacia", "n", "proporcion")
 with st.container(border=True):
     st.subheader("Cortes de comparación")
     dimensions = {
-        "universo": "Universo", "etapa": "Etapa", "corte_A": "Corte inicial",
-        "corte_B": "Corte final", "ventana": "Ventana", "minobs": "Mínimo de observaciones",
+        "universo": "Universo",
+        "etapa": "Etapa",
+        "corte_A": "Corte inicial",
+        "corte_B": "Corte final",
+        "ventana": "Ventana",
+        "minobs": "Mínimo de observaciones",
     }
     columns = st.columns(3)
     for index, (dimension, label) in enumerate(dimensions.items()):

@@ -7,7 +7,7 @@ Verified starting point: RUN_JPX passed environment, import, ranking, OMD1, and 
 ## Phase 0 — Audit RUN_JPX and establish the baseline
 
 - [ ] Read `SPECS.md`, `README.md`, `CODESTYLE.md`, `AGENTS.md`, `IMPLEMENTATION_AUDIT.md`, `RUN_JPX/README.md`, `RUN_JPX/AUDITORIA_RUN_JPX.md`, `RUN_JPX/PERFIL_ARCHIVOS.md`, and `RUN_JPX/GUIA_PARA_EL_AGENTE.md`.
-- [ ] Run `python scripts/verificar_entorno.py` and `python scripts/verificar_imports.py` inside RUN_JPX.
+- [x] Run `python scripts/verificar_entorno.py` and `python scripts/verificar_imports.py` inside RUN_JPX.
 - [ ] Inventory every file and inspect the schemas of every CSV/JSON/Parquet file the app will read.
 - [ ] Confirm the ranking artifact schema, row count, date, configuration, and metadata hash.
 - [ ] Inspect OMD1 and OMD2 scripts for import-time side effects, hard-coded paths, and output writes.
@@ -22,7 +22,7 @@ Verified starting point: RUN_JPX passed environment, import, ranking, OMD1, and 
 - [ ] Create the Streamlit app structure in a separate directory.
 - [ ] Add the app-specific dependency file without changing the research environment.
 - [ ] Implement shared configuration for the RUN_JPX root, page metadata, theme, and read-only source directories.
-- [ ] Implement the corporate JPX design direction C: white/light surfaces, JPX-inspired red accent, charcoal text, restrained status colors.
+- [x] Implement the corporate JPX design direction C: white/light surfaces, JPX-inspired red accent, charcoal text, restrained status colors.
 - [ ] Create reusable sidebar/navigation, page header, KPI card, table, chart, warning, and provenance components.
 - [ ] Keep the UI in Spanish and source code / technical documentation in English.
 - [ ] Add a persistent academic-prototype / historical-data disclaimer.
@@ -59,9 +59,9 @@ Verified starting point: RUN_JPX passed environment, import, ranking, OMD1, and 
 
 ## Phase 4 — MVP: OMD2 profiles, transitions, and validation
 
-- [ ] Build the profile explorer from `perfiles.csv`.
-- [ ] Build the transition explorer from `transiciones.csv`.
-- [ ] Build the validation page from admission, ARI, reference, holdout, sensitivity, decision, and reproducibility files.
+- [x] Build the profile explorer from `perfiles.csv`.
+- [x] Build the transition explorer from `transiciones.csv`.
+- [x] Build the validation page from admission, ARI, reference, holdout, sensitivity, decision, and reproducibility files.
 - [ ] Distinguish `principal` from `secundario`, historical reference from holdout, and sensitivity configurations.
 - [ ] Display OMD2 candidate B / KMeans / k=2 and `cumple_meta: false` exactly as recorded in `omd2_decision.json`.
 - [ ] Explain that OMD2 is a temporal grouping/profile analysis, not a return predictor.

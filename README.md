@@ -16,3 +16,11 @@ corresponde al 24 de junio de 2022 y al candidato NEU_TAIL. Los archivos
 originales de la competencia están disponibles en la fuente oficial de Kaggle:
 https://www.kaggle.com/competitions/jpx-tokyo-stock-exchange-prediction/data
 
+Para usar el paquete local completo, configura `JPX_RUN_ROOT` con la ruta a
+la carpeta extraída `RUN_JPX` antes de iniciar Streamlit. Si ves un error de
+archivo faltante, comprueba que esa ruta contenga `04_RESULTADOS_FINALES` y
+`resultados_app`. El ranking admite el corte histórico validado del paquete.
+
+Ejecuta `python e2e/smoke.py` desde el entorno virtual para repetir las pruebas.
+Las tablas de verificación y el resumen se escriben en `outputs/e2e/`.
+

@@ -5,3 +5,4 @@ python311/
 *.part
 RUN_JPX/
 __pycache__/
+outputs/e2e/

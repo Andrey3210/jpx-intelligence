@@ -1,7 +1,8 @@
 import pandas as pd
 
-from ..config import RANKING, RANKING_HASH, RANK_COLUMNS
+from ..config import RANK_COLUMNS, RANKING, RANKING_HASH
 from ..data_access.artifacts import digest, table
+
 
 def ranking() -> pd.DataFrame:
     frame = table(RANKING, *RANK_COLUMNS)
@@ -17,5 +18,3 @@ def ranking() -> pd.DataFrame:
     ):
         raise ValueError("El ranking no coincide con el corte validado.")
     return frame.sort_values("ranking")
-
-

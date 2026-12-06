@@ -24,3 +24,15 @@ The app can provide all historical views from these outputs. The frozen OMD2
 decision is false under the earlier rule, while the later holdout has separate
 metrics. Raw data, sealed labels, training, live prices and per-security SHAP
 are outside the app's data access.
+
+## Acceptance follow-up
+
+Verified with Python 3.11.9 and Streamlit 1.68.0. The application tests cover
+all eight views, the V1/V2 comparison, transition proportions for each
+universe, combined ranking filters and a missing source directory.
+Run `python e2e/smoke.py` to regenerate the CSV evidence, schema inventory
+and JSON summary under `outputs/e2e/`. These CSVs are serialized from the
+displayed tables by the test. Browser download bytes are a separate check.
+
+After the suite, the RUN_JPX manifest showed 305 registered files, zero
+missing, changed or new. Full model retraining was not part of this run.
