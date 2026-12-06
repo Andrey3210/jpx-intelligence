@@ -7,11 +7,12 @@ Con Python 3.11, ejecuta desde la raíz del repositorio:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run jpx_app/app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 La app usa los resultados del proyecto en public_artifacts. El ranking
 corresponde al 24 de junio de 2022 y al candidato NEU_TAIL. Los archivos
 originales de la competencia están disponibles en la fuente oficial de Kaggle:
 https://www.kaggle.com/competitions/jpx-tokyo-stock-exchange-prediction/data
+

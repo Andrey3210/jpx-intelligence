@@ -1,10 +1,12 @@
 """Exercise navigation and representative filters against the supplied artifacts."""
 
 from pathlib import Path
+import sys
 
 from streamlit.testing.v1 import AppTest
 
-APP = Path(__file__).with_name("app.py")
+APP = Path(__file__).resolve().parents[1] / "app.py"
+sys.path.insert(0, str(APP.parent))
 test = AppTest.from_file(str(APP), default_timeout=30).run()
 for page in test.sidebar.radio[0].options:
     test.sidebar.radio[0].set_value(page).run()

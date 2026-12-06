@@ -1,0 +1,1 @@
+"""JPX application package."""
