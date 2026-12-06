@@ -1,0 +1,22 @@
+{
+  "comparacion": "OMD1 run1 vs run2 (confirmacion completa, universo secundario)",
+  "fecha": "2026-12-02",
+  "cortes_comparados": 13,
+  "cortes": ["V1", "V2", "V3", "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "V4", "FINAL"],
+  "filas_metricas": 91,
+  "metricas_comparadas": ["Sharpe_JPX", "IC_media", "spread_medio", "spread_desv", "cobertura", "n_eval"],
+  "max_diferencia_absoluta": 0.0,
+  "filas_con_diferencia_mayor_1e-12": 0,
+  "spreads_comparados": 5894,
+  "max_diferencia_spread": 0.0,
+  "rangos_integros_run2": true,
+  "duplicados_run2": 0,
+  "rankings_identicos": true,
+  "fuente": [
+    "ejecuciones/omd1_confirmacion_run1/metricas.csv",
+    "ejecuciones/omd1_confirmacion_run2/metricas.csv",
+    "ejecuciones/omd1_confirmacion_run1/spreads.csv",
+    "ejecuciones/omd1_confirmacion_run2/spreads.csv"
+  ],
+  "nota": "La run2 se ejecuto completa (13 ventanas). Reproduce exactamente la run1, incluidos los spreads diarios; los rankings son identicos."
+}

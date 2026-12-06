@@ -1,0 +1,45 @@
+{
+  "version": "validación 2021-2022",
+  "run": "run2",
+  "fecha": "2026-12-02T14:20:41",
+  "sha_protocolo": "910de8b0914d486b2e25c021f7b35daa0baa394a78935dc68b3d3577d8928187",
+  "sha_codigo": "da14dd98ac610a7fbd4708dd7cb8419f9f4ec185cd2cdb0fc2e9e13e3692587f",
+  "entorno": {
+    "python": "3.11.9",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "plataforma": "Windows-10-10.0.26200-SP0"
+  },
+  "config": {
+    "k": 2,
+    "semillas": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "ventana_holdout": 120,
+    "minobs_holdout": 72,
+    "cortes_hist": [
+      "2017-12-31",
+      "2018-12-31",
+      "2019-12-31",
+      "2020-12-31",
+      "2021-12-03"
+    ],
+    "corte_2021": "2021-12-03",
+    "corte_2022": "2022-06-24",
+    "variables": [
+      "p_vol",
+      "p_amount"
+    ]
+  },
+  "limitaciones": [
+    "Un solo par temporal 2021-2022",
+    "Universo secundario usado en v3 y v4",
+    "Ventana 120 distinta de 240 del desarrollo",
+    "Centroides congelados miden asignación, no reajuste"
+  ]
+}

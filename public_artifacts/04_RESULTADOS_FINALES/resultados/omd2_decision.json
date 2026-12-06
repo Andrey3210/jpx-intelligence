@@ -1,0 +1,20 @@
+{
+  "candidato": {
+    "conjunto": "B",
+    "modelo": "KMeans",
+    "k": 2
+  },
+  "cumple_meta": false,
+  "ARI_temporal_mediana": 0.4095471633741501,
+  "criterios": {
+    "cumple_silhouette": true,
+    "cumple_grupos": true,
+    "cumple_cobertura": false,
+    "cumple_ARI_semillas": true,
+    "cumple_ARI_temporal": false
+  },
+  "todo_convergio": true,
+  "ARI_modelo_fijo_mediana": 0.3121877844872808,
+  "permanencia_mediana": 0.7797048599130495,
+  "nota": "Solo el candidato congelado puede declarar cumplimiento; los demás son diagnóstico."
+}

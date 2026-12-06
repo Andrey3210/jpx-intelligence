@@ -1,0 +1,90 @@
+{
+  "paquete": "RUN_JPX",
+  "generado_en": "2026-12-05T21:54:30",
+  "corte": "FINAL",
+  "fecha_ranking": "2022-06-24",
+  "config_id": "NEU_TAIL",
+  "universo": "principal",
+  "n_acciones": 1991,
+  "n_sectores": 33,
+  "modelo": {
+    "entrenamiento": "filas de desarrollo anteriores a la purga del corte FINAL",
+    "n_train": 2320932,
+    "n_cola": 927723,
+    "purga": [
+      "2021-12-02",
+      "2021-12-03"
+    ],
+    "tiempos_seg": {
+      "LGBM_cs_A": 28.184,
+      "LGBM_TAIL": 14.761,
+      "LGBM_RANK": 245.02
+    },
+    "features": 31,
+    "parametros": {
+      "LGBM_cs_A": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "random_state": 42,
+        "n_jobs": 8,
+        "verbose": -1,
+        "deterministic": true,
+        "force_row_wise": true,
+        "num_leaves": 31,
+        "min_child_samples": 2000,
+        "colsample_bytree": 0.8,
+        "objective": "regression"
+      },
+      "LGBM_TAIL": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "random_state": 42,
+        "n_jobs": 8,
+        "verbose": -1,
+        "deterministic": true,
+        "force_row_wise": true,
+        "num_leaves": 31,
+        "min_child_samples": 2000,
+        "colsample_bytree": 0.8,
+        "objective": "binary"
+      },
+      "LGBM_RANK": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "random_state": 42,
+        "n_jobs": 8,
+        "verbose": -1,
+        "deterministic": true,
+        "force_row_wise": true,
+        "num_leaves": 31,
+        "min_child_samples": 2000,
+        "colsample_bytree": 0.8,
+        "objective": "lambdarank",
+        "lambdarank_truncation_level": 200
+      }
+    }
+  },
+  "entorno": {
+    "python": "3.11.9",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "plataforma": "Windows-10-10.0.26200-SP0"
+  },
+  "hashes_sha256": {
+    "generar_ranking.py": "ded155763f1693830e0e1721202bae7b128e8505b6da436b23a7628906bea606",
+    "p7_omd1_lib.py": "2705edfe542c9fae5d2b5b1965e26cff3358cc4d774a90837dfa0b73f28a5113",
+    "p7_comun.py": "90b88bf83134cc5384fa6a7abc9607ef340226d729200b1fa4276db6bf3cf63c",
+    "p6_comun.py": "e16ff7976550b54d017e17252bfad2511904fe5c5828aff466db8df17b5c69ca",
+    "P3_controles_v01.py": "74074185d4d3acd1b99110a30f59c229eb4c6baf9d803208ed5e66e213e3d597",
+    "manifiesto_v3.json": "4da1a368a349d1e73d18316444eba78cab56cebf6adc03a987c34102dda6d751"
+  },
+  "advertencia": "Resultado historico de investigacion sobre el holdout 2021-12-06 a 2022-06-24. No es una recomendacion de inversion ni debe presentarse como senal en vivo. El ranking se calcula solo con variables disponibles hasta la fecha indicada."
+}

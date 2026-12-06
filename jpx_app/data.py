@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-ROOT = Path(os.environ.get("JPX_RUN_ROOT", Path(__file__).resolve().parents[1] / "RUN_JPX"))
+ROOT = Path(os.environ.get("JPX_RUN_ROOT", Path(__file__).resolve().parents[1] / "public_artifacts"))
 RESULTS = ROOT / "04_RESULTADOS_FINALES" / "resultados"
 RANKING = ROOT / "resultados_app" / "ranking_por_accion.csv"
 RANKING_HASH = "4dd49b3d84ff12c4927516184fb696a0bfa5bd21f466eced8ef80628cc6c7e35"

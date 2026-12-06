@@ -1,0 +1,39 @@
+{
+  "comparaciones": {
+    "omd2_principal": {
+      "completa": true,
+      "filas": 8,
+      "max_dif": 0.0
+    },
+    "omd2_secundario": {
+      "completa": true,
+      "filas": 8,
+      "max_dif": 0.0
+    },
+    "omd1_confirmacion": {
+      "completa": false,
+      "cortes_comparados": 4,
+      "cortes_totales": 13,
+      "lineas_identicas": true,
+      "nota": "run2 interrumpida por tiempo; se comparan los Sharpe impresos (3 decimales) de los cortes terminados"
+    },
+    "omd1_seleccion": {
+      "completa": false,
+      "cortes_comparados": 0,
+      "cortes_totales": 12,
+      "lineas_identicas": false,
+      "nota": "run2 interrumpida por tiempo; se comparan los Sharpe impresos (3 decimales) de los cortes terminados"
+    }
+  },
+  "entorno": {
+    "python": "3.13.3",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "pyarrow": "26.0.1"
+  },
+  "sha256_protocolo": "7129d00d92e5a23f4c738fca8ea99402f126fb03dc1659ed83ad2ae3b0a74ebf"
+}

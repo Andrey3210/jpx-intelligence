@@ -1,0 +1,37 @@
+{
+  "holdout_2022.csv": {
+    "filas_a": 2,
+    "filas_b": 2,
+    "columnas": 24,
+    "max_dif_numerica": 0.0,
+    "iguales": true
+  },
+  "perfiles.csv": {
+    "filas_a": 20,
+    "filas_b": 20,
+    "columnas": 11,
+    "max_dif_numerica": 0.0,
+    "iguales": true
+  },
+  "referencia_2017_2021.csv": {
+    "filas_a": 8,
+    "filas_b": 8,
+    "columnas": 24,
+    "max_dif_numerica": 0.0,
+    "iguales": true
+  },
+  "sensibilidad_ventana_minobs.csv": {
+    "filas_a": 18,
+    "filas_b": 18,
+    "columnas": 24,
+    "max_dif_numerica": 0.0,
+    "iguales": true
+  },
+  "transiciones.csv": {
+    "filas_a": 40,
+    "filas_b": 40,
+    "columnas": 10,
+    "max_dif_numerica": 0.0,
+    "iguales": true
+  }
+}

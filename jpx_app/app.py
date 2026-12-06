@@ -160,7 +160,7 @@ try:
         st.write("Resultados congelados de JPX/Kaggle. Corte del ranking: 2022-06-24.")
         st.caption("Metadatos de resultados_app/ranking_metadata.json")
         st.json(metadata(RANKING.with_name("ranking_metadata.json")), expanded=False)
-        st.write("Informe incluido en RUN_JPX/00_DOCUMENTOS/Informe_Final_JPX.pdf.")
+        st.write("El informe completo está incluido en el paquete RUN_JPX del proyecto.")
         st.info("Explicaciones por acción y cotizaciones en vivo: sin artefactos validados disponibles.")
 except (OSError, ValueError, KeyError) as error:
     st.error(f"No se pudo cargar esta vista: {error}")
