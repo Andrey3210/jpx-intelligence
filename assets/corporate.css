@@ -1,0 +1,22 @@
+.stApp { background: #f7f8fa; }
+[data-testid="stHeader"] { background: #f7f8fa; }
+[data-testid="stSidebar"] { border-right: 1px solid #dce1e7; }
+[data-testid="stSidebar"] .stRadio label { padding: .22rem 0; }
+[data-testid="stMainBlockContainer"] { max-width: 83rem; padding-top: 2.9rem; }
+.jpx-brand { border-left: 3px solid #a1273d; padding-left: .8rem; margin-bottom: 1rem; }
+.jpx-brand strong { display: block; font-size: 1.17rem; letter-spacing: -.025em; }
+.jpx-brand span { color: #515d6c; font-size: .78rem; }
+.jpx-kicker { color: #8e2337; font-size: .74rem; font-weight: 700; letter-spacing: .13em; }
+.jpx-masthead { border-bottom: 1px solid #dce1e7; padding: .55rem 0 1.15rem; }
+.jpx-masthead h1 { margin: .22rem 0 .36rem; padding: 0; font-size: clamp(1.9rem,4vw,3.35rem); letter-spacing: -.045em; }
+.jpx-masthead p { margin: 0; color: #515d6c; max-width: 61ch; }
+.jpx-context { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .2rem; margin-top: .85rem; color: #3b4858; font-size: .82rem; }
+.jpx-context span { border-left: 2px solid #bd6876; padding-left: .48rem; }
+[data-testid="stMetric"] { background: #fff; border: 1px solid #dce1e7; border-top: 3px solid #a1273d; border-radius: .55rem; padding: .85rem 1rem; }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+[data-testid="stDataFrame"] { border-radius: .5rem; }
+[data-testid="stExpander"] details { background: #fff; }
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 2.4rem; }
+  .jpx-masthead { padding-bottom: .8rem; }
+}

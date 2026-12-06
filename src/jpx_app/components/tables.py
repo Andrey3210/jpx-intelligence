@@ -27,12 +27,14 @@ def filters(frame: pd.DataFrame, columns: tuple[str, ...]) -> pd.DataFrame:
 
 
 def browse_results(files: dict[str, str], columns: tuple[str, ...] = ()) -> None:
-    label = st.selectbox("Evidencia", list(files))
-    path = RESULTS / files[label]
+    with st.container(border=True):
+        label = st.selectbox("Evidencia", list(files))
+        path = RESULTS / files[label]
+        frame = filters(table(path), columns) if path.suffix == ".csv" else None
     if path.suffix == ".json":
         st.caption(f"Fuente: {path.relative_to(ROOT)}")
         st.json(metadata(path))
     else:
-        show_table(filters(table(path), columns), path)
+        show_table(frame, path)
 
 

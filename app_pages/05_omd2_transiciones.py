@@ -9,11 +9,17 @@ from src.jpx_app.components.tables import browse_results, filters, show_table
 st.write("Frecuencias y proporciones del grupo de origen al grupo de destino.")
 path = RESULTS / "transiciones.csv"
 frame = table(path, "desde", "hacia", "n", "proporcion")
-dimensions = ("universo", "etapa", "corte_A", "corte_B", "ventana", "minobs")
-for dimension in dimensions:
-    choices = sorted(frame[dimension].dropna().unique())
-    selected = st.selectbox(dimension.replace("_", " ").capitalize(), choices)
-    frame = frame[frame[dimension].eq(selected)]
+with st.container(border=True):
+    st.subheader("Cortes de comparación")
+    dimensions = {
+        "universo": "Universo", "etapa": "Etapa", "corte_A": "Corte inicial",
+        "corte_B": "Corte final", "ventana": "Ventana", "minobs": "Mínimo de observaciones",
+    }
+    columns = st.columns(3)
+    for index, (dimension, label) in enumerate(dimensions.items()):
+        choices = sorted(frame[dimension].dropna().unique())
+        selected = columns[index % 3].selectbox(label, choices)
+        frame = frame[frame[dimension].eq(selected)]
 if not frame.empty:
     matrix = frame.pivot(index="desde", columns="hacia", values="proporcion")
     st.caption("Matriz de proporciones por grupo de origen y destino.")
