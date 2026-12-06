@@ -4,13 +4,11 @@ import streamlit as st
 
 from src.jpx_app.components.layout import context
 from src.jpx_app.config import RESULTS
-from src.jpx_app.data_access.artifacts import metadata, table
+from src.jpx_app.data_access.artifacts import metadata, omd2_status
 from src.jpx_app.validation.ranking import ranking
 
 omd1 = metadata(RESULTS / "omd1_decision.json")
-omd2 = metadata(RESULTS / "omd2_decision.json")
-holdout = table(RESULTS / "holdout_2022.csv", "universo", "permanencia_refit")
-secondary = holdout.loc[holdout["universo"].eq("secundario")].iloc[0]
+omd2 = omd2_status()
 context("Corte 24/06/2022", "Configuración NEU_TAIL", "Fuente RUN_JPX")
 
 left, middle, right = st.columns(3)
@@ -21,9 +19,9 @@ left.metric(
     help="Media frente a Momentum en V1–V3 del universo secundario.",
 )
 middle.metric(
-    "OMD2 · Permanencia posterior",
-    f"{secondary['permanencia_refit']:.1%}".replace(".", ","),
-    help="Holdout 2021–2022 del universo secundario.",
+    "OMD2 · estado final",
+    omd2["estado_corto"],
+    help=omd2["nota_corta"],
 )
 right.metric(
     "Ranking histórico",
@@ -59,12 +57,10 @@ with decision_col.container(border=True):
         "**OMD1 · Confirmación:**", "Cumple" if omd1["cumple_meta"] else "No cumple"
     )
     st.write(
-        "**OMD2 · Decisión congelada:**",
-        "Cumple" if omd2["cumple_meta"] else "No cumple",
+        "**OMD2 · Estado final:**",
+        omd2["estado_corto"],
     )
-    st.caption(
-        "La permanencia del holdout corresponde a una evaluación posterior. "
-        "Fuentes: omd1_decision.json, omd2_decision.json y holdout_2022.csv."
-    )
+    st.caption(omd2["nota_corta"])
+    st.caption(f"Fuente: {omd2['fuente_principal']}")
 
 st.caption("Resultados de investigación histórica. Uso académico.")

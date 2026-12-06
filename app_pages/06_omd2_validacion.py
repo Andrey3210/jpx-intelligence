@@ -1,27 +1,26 @@
+import pandas as pd
 import streamlit as st
 
 from src.jpx_app.components.tables import browse_results
-from src.jpx_app.config import RESULTS, ROOT
-from src.jpx_app.data_access.artifacts import metadata
+from src.jpx_app.config import RESULTS
+from src.jpx_app.data_access.artifacts import omd2_status
 
-st.write(
-    "La decisión congelada y el holdout posterior representan evaluaciones distintas. Consulta el criterio de cada fuente."
-)
-decision_path = RESULTS / "omd2_decision.json"
-decision = metadata(decision_path)
-candidate = decision["candidato"]
+status = omd2_status()
+candidate = status["candidato"]
+st.success(f"OMD2: {status['estado_corto']}")
+st.caption(status["nota_larga"])
 with st.container(border=True):
-    st.subheader("Decisión congelada")
+    st.subheader("Criterios del informe final")
     st.write(
         f"Conjunto **{candidate['conjunto']}** · **{candidate['modelo']}** · "
         f"**k={candidate['k']}**"
     )
-    st.write("**Dictamen:**", "Cumple" if decision["cumple_meta"] else "No cumple")
-    st.caption(f"Fuente: {decision_path.relative_to(ROOT)}")
+    criteria = pd.DataFrame(status["criterios"]).astype(str)
+    st.dataframe(criteria, hide_index=True, width="stretch")
+    st.caption(f"Fuente: {status['fuente_principal']}")
 browse_results(
     {
         "Holdout 2022": "holdout_2022.csv",
-        "Decisión congelada": "omd2_decision.json",
         "Referencia histórica": "referencia_2017_2021.csv",
         "Sensibilidad": "sensibilidad_ventana_minobs.csv",
         "Admisión principal": "omd2_admision_principal.csv",

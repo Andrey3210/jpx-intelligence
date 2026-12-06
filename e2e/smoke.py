@@ -72,6 +72,22 @@ with patch("src.jpx_app.config.RESULTS", output / "missing-results"):
     assert not missing.exception
     assert missing.error and "JPX_RUN_ROOT" in missing.error[0].value
 
+fixtures = output / "invalid-fixtures"
+fixtures.mkdir(exist_ok=True)
+(fixtures / "omd1_decision.json").write_text("{ invalid", encoding="utf-8")
+with patch("src.jpx_app.config.RESULTS", fixtures):
+    malformed = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert not malformed.exception
+    assert malformed.error and "JSON inválido" in malformed.error[0].value
+
+(fixtures / "transiciones.csv").write_text(
+    "desde,hacia,n\n1,2,no-numérico\n", encoding="utf-8"
+)
+with patch("src.jpx_app.config.RESULTS", fixtures):
+    test.sidebar.radio[0].set_value("OMD2 · Transiciones").run()
+    assert not test.exception
+    assert test.error and "Columnas faltantes" in test.error[0].value
+
 inventory = {}
 for path in sorted((APP.parent / "public_artifacts").rglob("*.csv")):
     data = pd.read_csv(path, dtype={"codigo": "string"})
@@ -100,6 +116,7 @@ for path in sorted((APP.parent / "public_artifacts").rglob("*.csv")):
                 "OMD2 isolated transitions",
                 "Banks and code 8393",
                 "missing source directory",
+                "malformed JSON and incomplete transition CSV",
             ],
             "csv_evidence": "Filtered UI tables serialized by the test.",
         },
