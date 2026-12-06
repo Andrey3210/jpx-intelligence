@@ -1,20 +1,17 @@
-# JPX Intelligence
+# JPX Intelligence · Grupo 5
 
-Explorador Streamlit de resultados históricos de OMD1 y OMD2. La carpeta
-\`docs/\` contiene la vista pública estática para GitHub Pages.
+Dashboard Streamlit de los resultados históricos de OMD1 y OMD2. Incluye
+ranking de 1.991 acciones, spreads diarios, perfiles, transiciones y exportación.
 
-Para ejecutar la app interactiva, coloca tu copia autorizada de RUN_JPX junto
-a jpx_app. También se puede indicar otra ubicación con JPX_RUN_ROOT.
-Usa Python 3.11.
+Con Python 3.11, ejecuta desde la raíz del repositorio:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-cd jpx_app
-..\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.headless true
+.\.venv\Scripts\python.exe -m streamlit run jpx_app/app.py
 ```
 
-El ranking requiere el artefacto verificado de 1.991 acciones del 24 de junio
-de 2022, configuración NEU_TAIL. Este repositorio publica el código y un
-resumen agregado. Los datos de la competencia y los artefactos por acción
-se conservan en el paquete autorizado del proyecto.
+La app usa los resultados del proyecto en public_artifacts. El ranking
+corresponde al 24 de junio de 2022 y al candidato NEU_TAIL. Los archivos
+originales de la competencia están disponibles en la fuente oficial de Kaggle:
+https://www.kaggle.com/competitions/jpx-tokyo-stock-exchange-prediction/data
