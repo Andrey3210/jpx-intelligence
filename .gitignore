@@ -1,0 +1,7 @@
+.venv/
+python311/
+*.exe
+*.zip
+*.part
+RUN_JPX/
+__pycache__/
